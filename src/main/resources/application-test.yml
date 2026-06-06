@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+
+  flyway:
+    enabled: false          # Flyway no corre en tests; usamos ddl-auto
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+  mail:
+    host: localhost
+    port: 1025
+    username: test
+    password: test
+
+notification:
+  mail:
+    from: test@vivaeventos.com
+    from-name: VivaEventos Test
+  retry:
+    max-attempts: 3
+    initial-delay-ms: 100
+    multiplier: 1.5
+    max-delay-ms: 500
+    scheduler-delay-ms: 999999   # Deshabilitar scheduler en tests

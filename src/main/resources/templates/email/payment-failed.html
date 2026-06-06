@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Pago fallido — VivaEventos</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .header { background: #E65100; color: #fff; padding: 28px 32px; text-align: center; }
+    .header h1 { margin: 0; font-size: 24px; }
+    .body { padding: 28px 32px; }
+    .btn { display: inline-block; background: #6C3CE3; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 16px; }
+    .footer { background: #f5f5f5; text-align: center; padding: 16px; font-size: 12px; color: #888; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>⚠️ Tu pago no pudo procesarse</h1>
+  </div>
+  <div class="body">
+    <p>Hola <strong th:text="${recipientName}">Asistente</strong>,</p>
+    <p>Lamentamos informarte que el pago de tu orden <strong th:text="${orderId}">ORD-XXX</strong>
+       por <strong th:text="${amount}">$0</strong> no pudo completarse.</p>
+    <p>Puedes reintentar el pago haciendo clic aquí:</p>
+    <a th:href="${retryUrl}" class="btn">Reintentar pago</a>
+    <p style="margin-top:20px;">Si el problema persiste, contáctanos en soporte@vivaeventos.com.</p>
+  </div>
+  <div class="footer">
+    VivaEventos S.A.S. · Cali, Colombia
+  </div>
+</div>
+</body>
+</html>

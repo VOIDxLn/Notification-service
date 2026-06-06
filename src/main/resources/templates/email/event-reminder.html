@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Recuerda tu evento — VivaEventos</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .header { background: #FF6F00; color: #fff; padding: 28px 32px; text-align: center; }
+    .header h1 { margin: 0; font-size: 24px; }
+    .body { padding: 28px 32px; }
+    .info-box { background: #fff8e1; border-left: 4px solid #FF6F00; border-radius: 6px; padding: 16px 20px; margin: 20px 0; }
+    .ticket-code { font-size: 18px; font-weight: bold; color: #FF6F00; letter-spacing: 2px; }
+    .footer { background: #f5f5f5; text-align: center; padding: 16px; font-size: 12px; color: #888; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>⏰ ¡Tu evento es mañana!</h1>
+  </div>
+  <div class="body">
+    <p>Hola <strong th:text="${recipientName}">Asistente</strong>,</p>
+    <p>Te recordamos que mañana es el día de <strong th:text="${eventName}">tu evento</strong>.</p>
+
+    <div class="info-box">
+      <p><strong>Fecha:</strong> <span th:text="${eventDate}">Fecha</span></p>
+      <p><strong>Lugar:</strong> <span th:text="${venue}">Lugar</span></p>
+      <p><strong>Tu código QR:</strong></p>
+      <p class="ticket-code" th:text="${ticketCode}">QR-XXXXXXXX</p>
+    </div>
+
+    <p>Recuerda llegar con tiempo y tener listo tu código. ¡Nos vemos! 🎊</p>
+  </div>
+  <div class="footer">
+    VivaEventos S.A.S. · Cali, Colombia
+  </div>
+</div>
+</body>
+</html>

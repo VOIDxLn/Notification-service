@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tu boleta está lista — VivaEventos</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+    .container { max-width: 600px; margin: 30px auto; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    .header { background: #6C3CE3; color: #fff; padding: 28px 32px; text-align: center; }
+    .header h1 { margin: 0; font-size: 24px; }
+    .body { padding: 28px 32px; }
+    .ticket-box { background: #f0ebff; border-left: 4px solid #6C3CE3; border-radius: 6px; padding: 16px 20px; margin: 20px 0; }
+    .ticket-box p { margin: 6px 0; color: #333; }
+    .ticket-code { font-size: 20px; font-weight: bold; color: #6C3CE3; letter-spacing: 2px; }
+    .footer { background: #f5f5f5; text-align: center; padding: 16px; font-size: 12px; color: #888; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🎟 ¡Tu boleta está lista!</h1>
+  </div>
+  <div class="body">
+    <p>Hola <strong th:text="${recipientName}">Asistente</strong>,</p>
+    <p>Tu compra fue exitosa. Aquí están los detalles de tu boleta:</p>
+
+    <div class="ticket-box">
+      <p><strong>Evento:</strong> <span th:text="${eventName}">Nombre del evento</span></p>
+      <p><strong>Fecha:</strong> <span th:text="${eventDate}">Fecha</span></p>
+      <p><strong>Lugar:</strong> <span th:text="${venue}">Lugar</span></p>
+      <p><strong>Tipo:</strong> <span th:text="${ticketType}">General</span></p>
+      <p><strong>Código QR:</strong></p>
+      <p class="ticket-code" th:text="${ticketCode}">QR-XXXXXXXX</p>
+    </div>
+
+    <p>Presenta este código en la entrada del evento. <strong>No lo compartas:</strong> cada código es de un solo uso.</p>
+    <p>¡Nos vemos pronto! 🎉</p>
+  </div>
+  <div class="footer">
+    VivaEventos S.A.S. · Cali, Colombia · <a href="#">Términos y condiciones</a>
+  </div>
+</div>
+</body>
+</html>
